@@ -22,7 +22,8 @@ Or run `bootstrap-termux.sh` inside an empty workspace directory (`--install-dep
 | `platform/system/tools/mkbootimg` | Kept from AOSP (`167f905b0c2bf311fedb039e8b30840176750ae8`) | Unmodified upstream source |
 | `platform/external/{libcap,libcap-ng,pigz,zlib,zopfli}` | Kept from AOSP, pinned to verified commits | Unmodified host library sources |
 | Bazel rule repos + local BCR | Kept from AOSP, pinned to verified commits | Offline registry metadata + bzlmod rules |
-| `prebuilts/clang/host/linux-x86`, `prebuilts/rust`, `prebuilts/bazel/linux-x86_64`, `prebuilts/jdk/jdk11`, `prebuilts/gcc/...`, `prebuilts/ndk-r26`, `prebuilts/clang-tools` | Removed | Replaced by native Termux packages: `llvm-rust-system` (Clang/LLD 24, rustc 1.102, NDK r30), TUR `bazel8`, `openjdk-21`, `rust-bindgen`, `dwarves` |
+| `platform/prebuilts/clang/host/linux-x86` | Replaced by rules-only `Gong-Mi/prebuilts-clang-aarch64-termux` (12 rule files + NDK builtins/libunwind patch) | Kleaf loads its `kleaf/*.bzl` rules; x86_64 Clang binaries are not used |
+| `prebuilts/rust`, `prebuilts/bazel/linux-x86_64`, `prebuilts/jdk/jdk11`, `prebuilts/gcc/...`, `prebuilts/ndk-r26`, `prebuilts/clang-tools` | Removed | Replaced by native Termux packages: `llvm-rust-system` (Clang/LLD 24, rustc 1.102, NDK r30), TUR `bazel8`, `openjdk-21`, `rust-bindgen`, `dwarves` |
 | `termux_host/` (generated) | Created by `setup_host.py` | Native `depmod`/`modinfo` (`kmod`), `pahole`, shell wrappers, Bionic host headers and `libdw` links |
 
 ## Host prerequisites

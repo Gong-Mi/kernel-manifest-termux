@@ -17,6 +17,7 @@
   <!-- Boot image / GKI certificate tools with Bionic termux/bin support -->
   <project path="prebuilts/kernel-build-tools" name="Gong-Mi/prebuilts-kernel-build-tools-aarch64-termux" remote="github" revision="common-android16-6.12-aarch64-termux" />
   <project path="prebuilts/build-tools" name="Gong-Mi/prebuilts-build-tools-aarch64-termux" remote="github" revision="common-android16-6.12-aarch64-termux" />
+  <project path="prebuilts/clang/host/linux-x86" name="Gong-Mi/prebuilts-clang-aarch64-termux" remote="github" revision="common-android16-6.12-aarch64-termux" />
   <project path="tools/mkbootimg" name="platform/system/tools/mkbootimg" revision="167f905b0c2bf311fedb039e8b30840176750ae8" />
 
   <!-- Kleaf host library sources (compiled or provided by Kleaf rules) -->
