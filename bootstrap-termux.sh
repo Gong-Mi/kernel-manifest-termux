@@ -82,7 +82,16 @@ fi
 
 if [ "$DO_SYNC" = 1 ]; then
   echo "=== repo sync ==="
-  repo sync -j"${SYNC_JOBS:-1}" --no-tags --force-sync
+  synced=0
+  for attempt in 1 2 3 4 5; do
+    if repo sync -j"${SYNC_JOBS:-1}" --no-tags --force-sync; then
+      synced=1
+      break
+    fi
+    printf 'repo sync attempt %d failed; retrying in 3s...\n' "$attempt" >&2
+    sleep 3
+  done
+  [ "$synced" = 1 ] || { echo "repo sync failed after 5 attempts" >&2; exit 1; }
   echo "=== staging Termux host providers ==="
   python3 build/kernel/kleaf/termux/setup_host.py
   cat <<EOF
