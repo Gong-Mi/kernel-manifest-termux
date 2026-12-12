@@ -28,7 +28,7 @@ Or run `bootstrap-termux.sh` inside an empty workspace directory (`--install-dep
 
 ## Host prerequisites
 
-- `llvm-rust-system` `24.0.0git+rust1.102.0+mold3.0.0-24`: https://github.com/Gong-Mi/termux-llvm-rust-mold
+- `llvm-rust-system` `24.0.0git+rust1.102.0+mold3.0.0-24`: https://github.com/Gong-Mi/termux-llvm-rust-mold/releases/tag/v24.0.0git-rust1.102.0-mold3.0.0-24 (128 MiB split pre-release; run `merge-and-install.sh` after downloading the parts)
 - Native `kmod` `34.2-1`: https://github.com/Gong-Mi/termux-llvm-rust-mold/releases/tag/kmod-34.2-1
 - Termux / TUR packages: `repo`, `git`, `python`, `clang`, `make`, `patch`, `openjdk-21`, `bazel8`, `dwarves`, `rust-bindgen`, `dtc`, `bc`, `bison`, `flex`, `m4`, `openssl-tool`, `lz4`, `xz-utils`, `zip`, `unzip`, `libarchive`, `termux-exec`.
 
