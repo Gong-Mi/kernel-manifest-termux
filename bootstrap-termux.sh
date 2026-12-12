@@ -66,9 +66,23 @@ if [ ! -d .repo ]; then
   repo init -u "$MANIFEST_URL" -b "$MANIFEST_BRANCH" --no-repo-verify
 fi
 
+# Upstream repo's ssh.py checks only existence of /tmp, not writability; Android's
+# /tmp exists (shell:shell 771) but is not writable by Termux.
+if [ -e /tmp ] && [ ! -w /tmp ] && [ -f .repo/repo/ssh.py ]; then
+  python3 - <<'PY'
+from pathlib import Path
+p = Path(".repo/repo/ssh.py")
+s = p.read_text()
+old = "            if not os.path.exists(tmp_dir):\n"
+if old in s:
+    p.write_text(s.replace(old, "            if not os.path.isdir(tmp_dir) or not os.access(tmp_dir, os.W_OK):\n"))
+    print("Patched .repo/repo/ssh.py for non-writable Android /tmp")
+PY
+fi
+
 if [ "$DO_SYNC" = 1 ]; then
   echo "=== repo sync ==="
-  repo sync -j"${SYNC_JOBS:-4}" --no-tags
+  repo sync -j"${SYNC_JOBS:-1}" --no-tags --force-sync
   echo "=== staging Termux host providers ==="
   python3 build/kernel/kleaf/termux/setup_host.py
   cat <<EOF
